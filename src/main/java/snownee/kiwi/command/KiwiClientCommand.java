@@ -4,11 +4,11 @@ import java.util.List;
 import java.util.Set;
 
 import com.google.common.collect.Sets;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.network.chat.Component;
 import snownee.kiwi.Kiwi;
 import snownee.kiwi.KiwiCommonConfig;
@@ -22,8 +22,8 @@ public class KiwiClientCommand {
 		LiteralArgumentBuilder<T> builder = context.literal(Kiwi.ID + "c");
 		builder.then(context.literal("eval")
 				.executes(ctx -> KiwiCommand.evalHelp(ctx.getSource(), context::sendFailure))
-				.then(context.argument("expression", StringArgumentType.greedyString()).executes(ctx -> KiwiCommand.eval(
-						StringArgumentType.getString(ctx, "expression"),
+				.then(context.argument("expression", StringArgument.greedyString()).executes(ctx -> KiwiCommand.eval(
+						StringArgument.getString(ctx, "expression"),
 						KiwiCommonConfig.evalPrintExpression,
 						ctx.getSource(),
 						context::sendSuccess,

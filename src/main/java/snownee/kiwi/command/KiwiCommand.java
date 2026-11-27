@@ -9,13 +9,13 @@ import java.util.function.BiConsumer;
 import com.ezylang.evalex.Expression;
 import com.ezylang.evalex.data.EvaluationValue;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.CommandPermissionLevels;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.gamerules.GameRules;
@@ -40,9 +40,9 @@ public class KiwiCommand {
 		builder.then(Commands
 				.literal("reload")
 				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
-				.then(Commands.argument("fileName", StringArgumentType.greedyString())
+				.then(Commands.argument("fileName", StringArgument.greedyString())
 						.executes(ctx -> {
-							String fileName = StringArgumentType.getString(ctx, "fileName");
+							String fileName = StringArgument.getString(ctx, "fileName");
 							if (KiwiConfigManager.refresh(fileName)) {
 								ctx.getSource().sendSuccess(() -> Component.translatable("commands.kiwi.reload.success", fileName), true);
 								return 1;
@@ -58,9 +58,9 @@ public class KiwiCommand {
 				.literal("eval")
 				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.executes(ctx -> evalHelp(ctx.getSource(), CommandSourceStack::sendFailure))
-				.then(Commands.argument("expression", StringArgumentType.greedyString())
+				.then(Commands.argument("expression", StringArgument.greedyString())
 						.executes(ctx -> eval(
-								StringArgumentType.getString(ctx, "expression"),
+								StringArgument.getString(ctx, "expression"),
 								KiwiCommonConfig.evalPrintExpression,
 								ctx.getSource(),
 								(source, msg) -> source.sendSuccess(() -> msg, false),

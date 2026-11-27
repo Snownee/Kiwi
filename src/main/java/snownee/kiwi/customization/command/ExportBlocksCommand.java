@@ -18,7 +18,6 @@ import org.yaml.snakeyaml.Yaml;
 import com.google.common.base.Suppliers;
 import com.google.common.collect.Maps;
 import com.google.gson.JsonElement;
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.JsonOps;
@@ -28,6 +27,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.language.LanguageManager;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.locale.Language;
@@ -90,8 +90,8 @@ public class ExportBlocksCommand {
 				.executes(ctx -> exportBlocks(
 						ctx.getSource(),
 						BuiltInRegistries.ITEM.getKey(ctx.getSource().getPlayerOrException().getMainHandItem().getItem()).getNamespace()))
-				.then(Commands.argument("modId", StringArgumentType.string())
-						.executes(ctx -> exportBlocks(ctx.getSource(), StringArgumentType.getString(ctx, "modId"))))
+				.then(Commands.argument("modId", StringArgument.string())
+						.executes(ctx -> exportBlocks(ctx.getSource(), StringArgument.getString(ctx, "modId"))))
 		);
 	}
 

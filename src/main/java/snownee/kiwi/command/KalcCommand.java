@@ -1,7 +1,8 @@
 package snownee.kiwi.command;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+
+import net.minecraft.commands.arguments.StringArgument;
 
 public class KalcCommand {
 
@@ -9,9 +10,9 @@ public class KalcCommand {
 //		SuggestionProviders.register()
 		return context.literal("kalc").executes(ctx -> KiwiCommand.evalHelp(ctx.getSource(), context::sendFailure)).then(context.argument(
 								"expression",
-								StringArgumentType.greedyString())
+								StringArgument.greedyString())
 						.executes(ctx -> KiwiCommand.eval(
-								StringArgumentType.getString(ctx, "expression"),
+								StringArgument.getString(ctx, "expression"),
 								true,
 								ctx.getSource(),
 								context::sendSuccess, context::sendFailure))
