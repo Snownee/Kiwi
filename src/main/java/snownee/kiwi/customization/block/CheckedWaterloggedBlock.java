@@ -10,18 +10,17 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 
 public interface CheckedWaterloggedBlock extends SimpleWaterloggedBlock {
 	@Override
-	default boolean canPlaceLiquid(@Nullable LivingEntity entity, BlockGetter pLevel, BlockPos pPos, BlockState pState, Fluid pFluid) {
+	default boolean canPlaceLiquid(@Nullable LivingEntity entity, BlockGetter pLevel, BlockPos pPos, BlockState pState, FluidState pFluidState) {
 		return pState.hasProperty(BlockStateProperties.WATERLOGGED) && SimpleWaterloggedBlock.super.canPlaceLiquid(
 				entity,
 				pLevel,
 				pPos,
 				pState,
-				pFluid);
+				pFluidState);
 	}
 
 	@Override

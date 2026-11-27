@@ -98,7 +98,7 @@ public record KBlockDefinition(ConfiguredBlockTemplate template, BlockDefinition
 		properties.material().ifPresent(mat -> {
 			builder.configure($ -> {
 				$.strength(mat.destroyTime(), mat.explosionResistance());
-				$.sound(mat.soundType());
+				mat.soundType().ifPresentOrElse($::sound, () -> $.noSound());
 				$.instrument(mat.instrument());
 				$.mapColor(mat.defaultMapColor());
 				if (mat.ignitedByLava()) {

@@ -45,7 +45,7 @@ public class WaterLoggableComponent implements KBlockComponent {
 	@Override
 	public BlockState getStateForPlacement(KBlockSettings settings, BlockState state, BlockPlaceContext context) {
 		FluidState fluidState = context.getLevel().getFluidState(context.getClickedPos());
-		return state.setValue(BlockStateProperties.WATERLOGGED, fluidState.getType().isSame(Fluids.WATER));
+		return state.setValue(BlockStateProperties.WATERLOGGED, fluidState.isSourceOfType(Fluids.WATER));
 	}
 
 	@Override

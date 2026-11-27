@@ -138,7 +138,7 @@ public class SitManager {
 			if (seatPos == null) {
 				seatPos = Vec3.atCenterOf(pos);
 			}
-			double clampedY = Mth.clamp(seatPos.y, pos.getY(), pos.getY() + 0.999);
+			double clampedY = Math.clamp(seatPos.y, pos.getY(), pos.getY() + 0.999);
 			display.setPos(seatPos.x, clampedY, seatPos.z);
 			Entity rider = player;
 			if (KSitCommonConfig.makeLeashedMobSit) {
@@ -218,7 +218,7 @@ public class SitManager {
 		}
 		float seatRot = Mth.wrapDegrees(seat.getYRot());
 		float f = Mth.wrapDegrees(player.getYRot() - seatRot);
-		float f1 = Mth.clamp(f, -105.0F, 105.0F);
+		float f1 = Math.clamp(f, -105.0F, 105.0F);
 		player.yRotO += f1 - f;
 		player.setYRot(player.getYRot() + f1 - f);
 		player.setYHeadRot(player.getYRot());

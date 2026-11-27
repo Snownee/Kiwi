@@ -16,6 +16,7 @@ import net.fabricmc.fabric.api.event.Event;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.fabric.mixin.client.rendering.LivingEntityRendererAccessor;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.model.player.PlayerModel;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -24,6 +25,7 @@ import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.resources.Identifier;
@@ -52,13 +54,17 @@ public final class ClientPlatform implements ClientModInitializer {
 	public static <E extends Entity> void registerEntityRenderer(
 			EntityType<? extends E> entityType,
 			EntityRendererProvider<E> entityRendererFactory) {
-		EntityRenderers.register(entityType, entityRendererFactory);
+		EntityRenderers.register(BuiltInClientRegistries.ENTITY_RENDERER, entityType, entityRendererFactory);
 	}
 
+	@SuppressWarnings("unchecked")
 	public static <T extends BlockEntity, S extends BlockEntityRenderState> void registerBlockEntityRenderer(
 			BlockEntityType<? extends T> blockEntityType,
 			BlockEntityRendererProvider<T, S> blockEntityRendererProvider) {
-		BlockEntityRenderers.register(blockEntityType, blockEntityRendererProvider);
+		BlockEntityRenderers.register(
+				(WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+				blockEntityType,
+				blockEntityRendererProvider);
 	}
 
 	public static <T extends ParticleOptions> void registerParticleType(ParticleType<T> type, ParticleProvider<T> factory) {

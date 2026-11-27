@@ -18,14 +18,20 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockTintSource;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
+import net.minecraft.client.gui.components.debug.DebugScreenEntry;
 import net.minecraft.client.gui.components.debug.DebugScreenEntryStatus;
 import net.minecraft.client.gui.components.debug.DebugScreenProfile;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.CommandPermissionLevels;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import snownee.kiwi.Kiwi;
@@ -60,7 +66,7 @@ public final class CustomizationClient {
 		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, env) -> {
 			LiteralArgumentBuilder<CommandSourceStack> kiwi = Commands.literal("kiwi");
 			LiteralArgumentBuilder<CommandSourceStack> customization = Commands.literal("customization").requires(Commands.hasPermission(
-					Commands.LEVEL_GAMEMASTERS));
+					CommandPermissionLevels.LEVEL_GAMEMASTERS));
 			LiteralArgumentBuilder<CommandSourceStack> export = Commands.literal("export");
 			ExportBlocksCommand.register(export);
 			ExportShapesCommand.register(export);
@@ -85,16 +91,19 @@ public final class CustomizationClient {
 			}
 		});
 
-		Identifier debugEntryId = Kiwi.id("builder_mode");
-		DebugScreenEntries.register(debugEntryId, new DebugEntryBuilderMode());
-		List<Map.Entry<DebugScreenProfile, Map<Identifier, DebugScreenEntryStatus>>> profiles = DebugScreenEntries.PROFILES.entrySet()
+		ResourceKey<DebugScreenEntry> debugEntryKey = ResourceKey.create(
+				ClientRegistries.DEBUG_SCREEN_ENTRY,
+				Kiwi.id("builder_mode"));
+		Registry.register(BuiltInClientRegistries.DEBUG_SCREEN_ENTRY, debugEntryKey, new DebugEntryBuilderMode());
+		List<Map.Entry<DebugScreenProfile, Map<ResourceKey<DebugScreenEntry>, DebugScreenEntryStatus>>> profiles = DebugScreenEntries.PROFILES
+				.entrySet()
 				.stream()
 				.toList();
-		var newProfiles = ImmutableMap.<DebugScreenProfile, Map<Identifier, DebugScreenEntryStatus>>builder();
+		var newProfiles = ImmutableMap.<DebugScreenProfile, Map<ResourceKey<DebugScreenEntry>, DebugScreenEntryStatus>>builder();
 		for (var profile : profiles) {
-			var map = ImmutableMap.<Identifier, DebugScreenEntryStatus>builder()
+			var map = ImmutableMap.<ResourceKey<DebugScreenEntry>, DebugScreenEntryStatus>builder()
 					.putAll(profile.getValue())
-					.put(debugEntryId, DebugScreenEntryStatus.ALWAYS_ON)
+					.put(debugEntryKey, DebugScreenEntryStatus.ALWAYS_ON)
 					.build();
 			newProfiles.put(profile.getKey(), map);
 		}

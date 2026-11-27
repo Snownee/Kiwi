@@ -2,9 +2,9 @@ package snownee.kiwi.minieffects;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import snownee.kiwi.Kiwi;
@@ -49,7 +49,7 @@ public class MiniEffects {
 			int bad) {
 		int x = area.left();
 		int y = area.top();
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, EFFECT_BUTTON_SPRITE, x, y, area.width(), area.height());
+		graphics.blitSprite(GuiPipeline.TEXTURED, EFFECT_BUTTON_SPRITE, x, y, area.width(), area.height());
 
 		var pose = graphics.pose();
 		pose.pushMatrix();

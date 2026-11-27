@@ -35,7 +35,6 @@ import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import snownee.kiwi.Kiwi;
 import snownee.kiwi.KiwiModule.Skip;
 import snownee.kiwi.config.KiwiConfig.AdvancedPath;
@@ -452,17 +451,17 @@ public class ConfigHandler {
 					int min = Double.isNaN(this.min) ? Integer.MIN_VALUE : (int) this.min;
 					int max = Double.isNaN(this.max) ? Integer.MAX_VALUE : (int) this.max;
 					int value = ((Number) $).intValue();
-					$ = Mth.clamp(value, min, max);
+					$ = Math.clamp(value, min, max);
 				} else if (type == float.class) {
 					float min = Double.isNaN(this.min) ? Float.MIN_VALUE : (float) this.min;
 					float max = Double.isNaN(this.max) ? Float.MAX_VALUE : (float) this.max;
 					float value = ((Number) $).floatValue();
-					$ = Mth.clamp(value, min, max);
+					$ = Math.clamp(value, min, max);
 				} else if (type == double.class) {
 					double min = Double.isNaN(this.min) ? Double.MIN_VALUE : this.min;
 					double max = Double.isNaN(this.max) ? Double.MAX_VALUE : this.max;
 					double value = ((Number) $).doubleValue();
-					$ = Mth.clamp(value, min, max);
+					$ = Math.clamp(value, min, max);
 				} else if (type == long.class) {
 					long min = Double.isNaN(this.min) ? Long.MIN_VALUE : (long) this.min;
 					long max = Double.isNaN(this.max) ? Long.MAX_VALUE : (long) this.max;

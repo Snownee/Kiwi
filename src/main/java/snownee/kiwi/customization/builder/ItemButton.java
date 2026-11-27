@@ -11,7 +11,6 @@ import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
 
 public class ItemButton extends Button {
@@ -60,7 +59,8 @@ public class ItemButton extends Button {
 	}
 
 	@Override
-	protected void extractContents(GuiGraphicsExtractor graphics, int pMouseX, int pMouseY, float pPartialTick) {
+	protected void extractContents(GuiGraphicsExtractor graphics) {
+		float pPartialTick = graphics.partialTicks();
 		if (pressTime >= 0) {
 			int i = (int) pressTime;
 			pressTime += pPartialTick;
@@ -77,8 +77,8 @@ public class ItemButton extends Button {
 		} else {
 			graphics.fill(x, y, x + width, y + height, 0x222222 | (int) (alpha * 0xFF) << 24);
 		}
-		hoverProgress += isHoveredOrFocused() ? pPartialTick * .2f : -pPartialTick * .2f;
-		hoverProgress = Mth.clamp(hoverProgress, inContainer ? 0 : .4f, 1);
+		hoverProgress += (isHovered() || isFocused()) ? pPartialTick * .2f : -pPartialTick * .2f;
+		hoverProgress = Math.clamp(hoverProgress, inContainer ? 0 : .4f, 1);
 		int lineColor = 0xFFFFFF | (int) (hoverProgress * 0xFF) << 24;
 		graphics.fill(x, y, x + 1, y + height, lineColor);
 		graphics.fill(x + width - 1, y, x + width, y + height, lineColor);

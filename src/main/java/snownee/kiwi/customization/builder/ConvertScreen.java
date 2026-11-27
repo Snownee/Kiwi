@@ -21,6 +21,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MouseHandler;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
@@ -32,7 +33,6 @@ import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositione
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.Rect2i;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -69,7 +69,7 @@ public class ConvertScreen extends Screen {
 	private static Vector2i getMousePos() {
 		Minecraft mc = Minecraft.getInstance();
 		MouseHandler mouseHandler = mc.mouseHandler;
-		return new Vector2i((int) mouseHandler.xpos(), (int) mouseHandler.ypos());
+		return new Vector2i((int) mouseHandler.getScaledXPos(mc.getWindow()), (int) mouseHandler.getScaledYPos(mc.getWindow()));
 	}
 
 	public ConvertScreen(@Nullable Screen parent, @Nullable Slot slot, int slotIndex, List<CConvertItemPacket.Group> groups) {
@@ -117,7 +117,7 @@ public class ConvertScreen extends Screen {
 			accepted.addAll(group.entries());
 		}
 		int itemsPerLine = Mth.ceil(Math.sqrt(accepted.size()));
-		itemsPerLine = Mth.clamp(itemsPerLine, 4, 11);
+		itemsPerLine = Math.clamp(itemsPerLine, 4, 11);
 		for (CConvertItemPacket.Entry entry : accepted) {
 			if (!accepted.contains(entry)) {
 				continue;
@@ -325,12 +325,12 @@ public class ConvertScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
 		Objects.requireNonNull(minecraft);
 		Matrix3x2fStack pose = graphics.pose();
 		layout().update();
 		Vector2i pos = layout().getAnchoredPos();
-		float openValue = openProgress.getValue(partialTick);
+		float openValue = openProgress.getValue(graphics.partialTicks());
 		pose.pushMatrix();
 		pose.translate(pos.x, pos.y);
 		pose.scale(openValue);
@@ -338,19 +338,19 @@ public class ConvertScreen extends Screen {
 		if (inContainer) {
 			Rect2i bounds = layout().bounds();
 			graphics.blitSprite(
-					RenderPipelines.GUI_TEXTURED,
+					GuiPipeline.TEXTURED,
 					Identifier.withDefaultNamespace("recipe_book/overlay_recipe"),
 					bounds.getX() - 2,
 					bounds.getY() - 2,
 					bounds.getWidth() + 3,
 					bounds.getHeight() + 3);
 		}
-		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+		super.extractRenderState(graphics);
 		pose.popMatrix();
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+	public void extractBackground(GuiGraphicsExtractor graphics) {
 	}
 
 	//	@Override
@@ -393,11 +393,7 @@ public class ConvertScreen extends Screen {
 			lingeringScreen = null;
 			return;
 		}
-		lingeringScreen.extractRenderState(
-				graphics,
-				Integer.MAX_VALUE,
-				Integer.MAX_VALUE,
-				mc.getDeltaTracker().getGameTimeDeltaPartialTick(true));
+		lingeringScreen.extractRenderState(graphics);
 	}
 
 	public static void tickLingering() {

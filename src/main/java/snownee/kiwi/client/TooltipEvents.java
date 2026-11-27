@@ -39,12 +39,13 @@ import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.Unit;
 import net.minecraft.util.Util;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -174,7 +175,7 @@ public final class TooltipEvents {
 						(style, s) -> {
 							parts.add(Component.literal(s).setStyle(style));
 							return Optional.empty();
-						}, Style.EMPTY);
+						}, Unit.INSTANCE, Style.EMPTY);
 				value = parts.stream().reduce(Component.empty(), MutableComponent::append).append(Component.literal("...")
 						.withStyle(ChatFormatting.GRAY));
 			} else {
@@ -231,11 +232,9 @@ public final class TooltipEvents {
 					addPages("block", getTags(BuiltInRegistries.BLOCK, block));
 				}
 				ClientLevel level = Minecraft.getInstance().level;
-				if (level != null && item instanceof SpawnEggItem) {
-					EntityType<?> type = SpawnEggItem.getType(itemStack);
-					if (type != null) {
-						addPages("entity_type", getTags(BuiltInRegistries.ENTITY_TYPE, type));
-					}
+				EntityType<?> spawnEggType = level == null ? null : TypedEntityData.getType(itemStack);
+				if (spawnEggType != null) {
+					addPages("entity_type", getTags(BuiltInRegistries.ENTITY_TYPE, spawnEggType));
 				} else if (item instanceof BucketItem bucketItem) {
 					addPages("fluid", getTags(BuiltInRegistries.FLUID, Platform.getFluidFromBucket(bucketItem)));
 				}

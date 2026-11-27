@@ -26,7 +26,7 @@ public class ReloadFamiliesAndRulesCommand {
 	private static int reload(CommandSourceStack source) {
 		Stopwatch stopwatch = Stopwatch.createStarted();
 		ResourceManager resourceManager = CustomizationHooks.collectKiwiPacks();
-		OneTimeLoader.Context context = OneTimeLoader.Context.create(source.registryAccess(), source.enabledFeatures());
+		OneTimeLoader.Context context = OneTimeLoader.Context.create(source.holderLookups(), source.enabledFeatures());
 		BlockFamilies.reloadResources(resourceManager, context);
 		int familyCount = BlockFamilies.reloadRecipes(Platform.getRecipes(source.getServer().getRecipeManager(), RecipeType.STONECUTTING));
 		int ruleCount = BuilderRules.reload(resourceManager, context);

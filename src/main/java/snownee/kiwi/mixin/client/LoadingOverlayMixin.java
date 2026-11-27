@@ -16,7 +16,7 @@ public class LoadingOverlayMixin {
 	private long fadeOutStart;
 
 	@Inject(method = "extractRenderState", at = @At("TAIL"))
-	private void kiwi$render(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a, CallbackInfo ci) {
+	private void kiwi$render(GuiGraphicsExtractor graphics, CallbackInfo ci) {
 		if (KiwiClientConfig.loadingOverlayNoFade && fadeOutStart > 0L) {
 			fadeOutStart = 0L;
 		}

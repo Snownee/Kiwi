@@ -32,6 +32,7 @@ import com.google.common.collect.Sets;
 import com.google.common.graph.GraphBuilder;
 import com.google.common.graph.MutableGraph;
 import com.mojang.logging.LogUtils;
+import com.mojang.serialization.MapCodec;
 
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -44,7 +45,7 @@ import net.fabricmc.loader.impl.gui.FabricGuiEntry;
 import net.fabricmc.loader.impl.gui.FabricStatusTree;
 import net.minecraft.advancements.triggers.CriterionTrigger;
 import net.minecraft.client.Minecraft;
-import net.minecraft.commands.synchronization.ArgumentTypeInfo;
+import net.minecraft.commands.arguments.SerializableArgument;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.predicates.DataComponentPredicate;
 import net.minecraft.core.particles.ParticleType;
@@ -101,7 +102,6 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElementType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.PosRuleTestType;
-import net.minecraft.world.level.levelgen.structure.templatesystem.RuleTestType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.rule.blockentity.RuleBlockEntityModifierType;
 import net.minecraft.world.level.material.Fluid;
@@ -191,7 +191,7 @@ public class Kiwi {
 		registerRegistry(Registries.BLOCK, Block.class);
 		registerRegistry(Registries.CARVER, WorldCarver.class);
 		registerRegistry(Registries.CHUNK_STATUS, ChunkStatus.class);
-		registerRegistry(Registries.COMMAND_ARGUMENT_TYPE, ArgumentTypeInfo.class);
+		registerRegistry(Registries.COMMAND_ARGUMENT_TYPE, SerializableArgument.Type.class);
 		registerRegistry(Registries.CONSUME_EFFECT_TYPE, ConsumeEffect.Type.class);
 		registerRegistry(Registries.CREATIVE_MODE_TAB, CreativeModeTab.class);
 		registerRegistry(Registries.DATA_COMPONENT_PREDICATE_TYPE, DataComponentPredicate.Type.class);
@@ -224,7 +224,8 @@ public class Kiwi {
 		registerRegistry(Registries.RECIPE_TYPE, RecipeType.class);
 		registerRegistry(Registries.ROOT_PLACER_TYPE, RootPlacerType.class);
 		registerRegistry(Registries.RULE_BLOCK_ENTITY_MODIFIER, RuleBlockEntityModifierType.class);
-		registerRegistry(Registries.RULE_TEST, RuleTestType.class);
+		// 26.4: the rule test registry is keyed by MapCodec now, and was renamed to RULE_TEST_TYPE
+		registerRegistry(Registries.RULE_TEST_TYPE, MapCodec.class);
 		registerRegistry(Registries.SENSOR_TYPE, SensorType.class);
 		registerRegistry(Registries.SLOT_DISPLAY, SlotDisplay.Type.class);
 		registerRegistry(Registries.SOUND_EVENT, SoundEvent.class);
@@ -564,6 +565,9 @@ public class Kiwi {
 
 		if (CustomizationHooks.isEnabled()) {
 			CustomizationHooks.initLoader();
+			// 26.4 boots the vanilla registries before mod initializers run, so the old
+			// BuiltInRegistries.bootStrap tail hook fires too early. Load the family/rule data here instead.
+			CustomizationHooks.frozen();
 		}
 
 		List<String> entries = Lists.newArrayList();

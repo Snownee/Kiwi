@@ -79,9 +79,9 @@ public class CosmeticScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-		super.extractRenderState(graphics, mouseX, mouseY, partialTick);
-		extractPlayerPreview(graphics, mouseX, mouseY);
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		super.extractRenderState(graphics);
+		extractPlayerPreview(graphics, graphics.mouseX(), graphics.mouseY());
 	}
 
 	private void extractPlayerPreview(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
@@ -228,7 +228,7 @@ public class CosmeticScreen extends Screen {
 		}
 
 		@Override
-		public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+		public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
 			int color = hovered ? 0xFFFFFFAA : 0xFFFFFFFF;
 			if (this == parent.selectedEntry) {
 				color = 0xFFFFFF77;

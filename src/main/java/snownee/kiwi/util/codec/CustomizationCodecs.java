@@ -7,6 +7,7 @@ import java.util.function.Predicate;
 import com.google.common.collect.BiMap;
 import com.google.common.collect.HashBiMap;
 import com.google.common.collect.ImmutableBiMap;
+import com.google.common.collect.Maps;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
@@ -24,7 +25,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.grower.TreeGrower;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 
@@ -57,7 +60,13 @@ public class CustomizationCodecs {
 			}, _ -> {
 				return DataResult.error(() -> "Unsupported operation");
 			});
-	public static final Codec<TreeGrower> TREE_GROWER = TreeGrower.CODEC;
+	public static final Map<String, BlockSetType> BLOCK_SET_TYPES = createBlockSetTypes();
+	public static final Codec<BlockSetType> BLOCK_SET_TYPE = nameMapCodec(BLOCK_SET_TYPES);
+	public static final Map<String, WoodType> WOOD_TYPES = createWoodTypes();
+	public static final Codec<WoodType> WOOD_TYPE = nameMapCodec(WOOD_TYPES);
+	public static final Map<String, TreeGrower> TREE_GROWERS = createTreeGrowers();
+	public static final Codec<TreeGrower> TREE_GROWER = nameMapCodec(TREE_GROWERS);
+
 	// TODO BlockPredicate has its own Codec now.
 	//  However, to use that, you need to wrap your JsonOps into RegistryOps, which requires a HolderLookup.Provider.
 	//  Meaning, you need to get HolderLookup.Provider somewhere.
@@ -166,6 +175,73 @@ public class CustomizationCodecs {
 		}
 	}
 
+	private static Map<String, BlockSetType> createBlockSetTypes() {
+		Map<String, BlockSetType> map = Maps.newLinkedHashMap();
+		map.put("wood", BlockSetType.DEFAULT_WOOD);
+		map.put("iron", BlockSetType.IRON);
+		map.put("copper", BlockSetType.COPPER);
+		map.put("gold", BlockSetType.GOLD);
+		map.put("stone", BlockSetType.STONE);
+		map.put("polished_blackstone", BlockSetType.POLISHED_BLACKSTONE);
+		map.put("cherry", BlockSetType.CHERRY);
+		map.put("crimson", BlockSetType.CRIMSON);
+		map.put("warped", BlockSetType.WARPED);
+		map.put("bamboo", BlockSetType.BAMBOO);
+		return map;
+	}
+
+	private static Map<String, WoodType> createWoodTypes() {
+		Map<String, WoodType> map = Maps.newLinkedHashMap();
+		map.put("oak", WoodType.OAK);
+		map.put("spruce", WoodType.SPRUCE);
+		map.put("birch", WoodType.BIRCH);
+		map.put("acacia", WoodType.ACACIA);
+		map.put("cherry", WoodType.CHERRY);
+		map.put("jungle", WoodType.JUNGLE);
+		map.put("dark_oak", WoodType.DARK_OAK);
+		map.put("pale_oak", WoodType.PALE_OAK);
+		map.put("poplar", WoodType.POPLAR);
+		map.put("crimson", WoodType.CRIMSON);
+		map.put("warped", WoodType.WARPED);
+		map.put("mangrove", WoodType.MANGROVE);
+		map.put("bamboo", WoodType.BAMBOO);
+		return map;
+	}
+
+	private static Map<String, TreeGrower> createTreeGrowers() {
+		Map<String, TreeGrower> map = Maps.newLinkedHashMap();
+		map.put("oak", TreeGrower.OAK);
+		map.put("spruce", TreeGrower.SPRUCE);
+		map.put("mangrove", TreeGrower.MANGROVE);
+		map.put("azalea", TreeGrower.AZALEA);
+		map.put("birch", TreeGrower.BIRCH);
+		map.put("jungle", TreeGrower.JUNGLE);
+		map.put("acacia", TreeGrower.ACACIA);
+		map.put("cherry", TreeGrower.CHERRY);
+		map.put("dark_oak", TreeGrower.DARK_OAK);
+		map.put("pale_oak", TreeGrower.PALE_OAK);
+		map.put("poplar", TreeGrower.POPLAR);
+		return map;
+	}
+
+	public static <T> Codec<T> nameMapCodec(Map<String, T> map) {
+		Map<T, String> reverse = Maps.newHashMap();
+		map.forEach((key, value) -> reverse.putIfAbsent(value, key));
+		return Codec.STRING.flatXmap(
+				key -> {
+					T value = map.get(key);
+					if (value == null) {
+						return DataResult.error(() -> "Unknown key: " + key);
+					}
+					return DataResult.success(value);
+				}, value -> {
+					String key = reverse.get(value);
+					if (key == null) {
+						return DataResult.error(() -> "Unknown value: " + value);
+					}
+					return DataResult.success(key);
+				});
+	}
 	public static <T> Codec<T> simpleByNameCodec(Map<Identifier, T> map) {
 		return Identifier.CODEC.flatXmap(
 				key -> {

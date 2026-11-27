@@ -66,7 +66,7 @@ public class BlockBehaviourMixin {
 		KBlockSettings settings = KBlockSettings.of(this);
 		if (settings != null && state.hasProperty(BlockStateProperties.WATERLOGGED)) {
 			cir.setReturnValue(state.getValue(BlockStateProperties.WATERLOGGED) ?
-					Fluids.WATER.getSource(false) :
+					Fluids.WATER.getSource() :
 					Fluids.EMPTY.defaultFluidState());
 		}
 	}

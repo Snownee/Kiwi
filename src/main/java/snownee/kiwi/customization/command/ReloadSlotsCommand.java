@@ -27,7 +27,7 @@ public class ReloadSlotsCommand {
 
 	private static int reload(CommandSourceStack source) {
 		Stopwatch stopwatch = Stopwatch.createStarted();
-		OneTimeLoader.Context context = OneTimeLoader.Context.create(source.registryAccess(), source.enabledFeatures());
+		OneTimeLoader.Context context = OneTimeLoader.Context.create(source.holderLookups(), source.enabledFeatures());
 		BlockFundamentals fundamentals = BlockFundamentals.reload(CustomizationHooks.collectKiwiPacks(), context, false);
 		long parseTime = stopwatch.elapsed().toMillis();
 		stopwatch.reset().start();

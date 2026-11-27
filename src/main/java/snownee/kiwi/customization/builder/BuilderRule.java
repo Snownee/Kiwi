@@ -12,7 +12,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import snownee.kiwi.customization.CustomizationRegistries;
 
@@ -31,14 +31,16 @@ public interface BuilderRule {
 	List<BlockPos> searchPositions(BlockState blockState, UseOnContext context);
 
 	default void playPlaceSound(Player player, BlockState blockState) {
-		SoundType soundType = blockState.getSoundType();
-		player.level().playSound(
+		BlockSoundSet soundSet = blockState.getSounds(player.level());
+		soundSet.placeSound().ifPresent(sound -> player.level().playSound(
 				null,
-				player.blockPosition(),
-				soundType.getPlaceSound(),
+				player.getX(),
+				player.getY(),
+				player.getZ(),
+				sound,
 				SoundSource.BLOCKS,
-				(soundType.getVolume() + 1.0F) / 2.0F,
-				soundType.getPitch() * 0.8F);
+				(soundSet.volume() + 1.0F) / 2.0F,
+				soundSet.pitch() * 0.8F));
 	}
 
 	record Type<T extends BuilderRule>(MapCodec<T> codec) {}

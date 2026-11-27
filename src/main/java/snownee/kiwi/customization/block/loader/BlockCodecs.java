@@ -38,7 +38,6 @@ import net.minecraft.world.level.block.WallSignBlock;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import snownee.kiwi.customization.InjectedCodec;
 import snownee.kiwi.customization.block.BasicBlock;
@@ -86,7 +85,7 @@ public class BlockCodecs {
 	).apply(instance, ColoredFallingBlock::new));
 
 	public static final MapCodec<ButtonBlock> BUTTON = RecordCodecBuilder.mapCodec(instance -> instance.group(
-			BlockSetType.CODEC.fieldOf("block_set_type").forGetter(KCodecs.unsupportedGetter()),
+			CustomizationCodecs.BLOCK_SET_TYPE.fieldOf("block_set_type").forGetter(KCodecs.unsupportedGetter()),
 			Codec.intRange(1, 1024).optionalFieldOf("ticks_to_stay_pressed").forGetter(KCodecs.unsupportedGetter()),
 			propertiesCodec()
 	).apply(
@@ -96,17 +95,17 @@ public class BlockCodecs {
 			}));
 
 	public static final MapCodec<DoorBlock> DOOR = RecordCodecBuilder.mapCodec(instance -> instance.group(
-			BlockSetType.CODEC.fieldOf("block_set_type").forGetter(DoorBlock::type),
+			CustomizationCodecs.BLOCK_SET_TYPE.fieldOf("block_set_type").forGetter(DoorBlock::type),
 			propertiesCodec()
 	).apply(instance, DoorBlock::new));
 
 	public static final MapCodec<TrapDoorBlock> TRAPDOOR = RecordCodecBuilder.mapCodec(instance -> instance.group(
-			BlockSetType.CODEC.fieldOf("block_set_type").forGetter(TrapDoorBlock::getType),
+			CustomizationCodecs.BLOCK_SET_TYPE.fieldOf("block_set_type").forGetter(TrapDoorBlock::getType),
 			propertiesCodec()
 	).apply(instance, TrapDoorBlock::new));
 
 	public static final MapCodec<PressurePlateBlock> PRESSURE_PLATE = RecordCodecBuilder.mapCodec(instance -> instance.group(
-			BlockSetType.CODEC.fieldOf("block_set_type").forGetter($ -> $.type),
+			CustomizationCodecs.BLOCK_SET_TYPE.fieldOf("block_set_type").forGetter($ -> $.type),
 			propertiesCodec()
 	).apply(instance, PressurePlateBlock::new));
 
@@ -150,7 +149,7 @@ public class BlockCodecs {
 						Codec.FLOAT.optionalFieldOf("leaf_particle_chance", 0.01F).forGetter(KCodecs.unsupportedGetter()),
 						ParticleTypes.CODEC.fieldOf("leaf_particle").forGetter(KCodecs.unsupportedGetter()),
 						AmbientLeavesBlockSoundPlayer.CODEC
-								.optionalFieldOf("ambient_sound", AmbientLeavesBlockSoundPlayer.noAmbientSound())
+								.optionalFieldOf("ambient_sound")
 								.forGetter(KCodecs.unsupportedGetter()),
 						propertiesCodec()
 				).apply(instance, UntintedParticleLeavesBlock::new)));
@@ -175,7 +174,7 @@ public class BlockCodecs {
 
 	public static <T extends Block> MapCodec<T> woodTyped(BiFunction<WoodType, Block.Properties, T> factory) {
 		return RecordCodecBuilder.mapCodec(instance -> instance.group(
-				WoodType.CODEC.optionalFieldOf("wood_type", WoodType.OAK).forGetter($ -> WoodType.OAK),
+				CustomizationCodecs.WOOD_TYPE.optionalFieldOf("wood_type", WoodType.OAK).forGetter($ -> WoodType.OAK),
 				propertiesCodec()
 		).apply(instance, factory));
 	}

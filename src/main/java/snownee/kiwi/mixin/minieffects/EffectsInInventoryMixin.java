@@ -66,8 +66,6 @@ public abstract class EffectsInInventoryMixin implements KiwiEffectsInInventory 
 			Collection<MobEffectInstance> activeEffects,
 			int x0,
 			int yStep,
-			int mouseX,
-			int mouseY,
 			int maxWidth,
 			CallbackInfo ci) {
 		int effects = 0, bad = 0;
@@ -104,7 +102,7 @@ public abstract class EffectsInInventoryMixin implements KiwiEffectsInInventory 
 	@WrapOperation(
 			method = "extractEffects", at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/client/gui/screens/inventory/EffectsInInventory;extractText(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/Font;IIIIII)V"))
+			target = "Lnet/minecraft/client/gui/screens/inventory/EffectsInInventory;extractText(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/network/chat/Component;Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/Font;IIII)V"))
 	private void kiwi$recordAreas(
 			EffectsInInventory instance,
 			final GuiGraphicsExtractor graphics,
@@ -115,11 +113,9 @@ public abstract class EffectsInInventoryMixin implements KiwiEffectsInInventory 
 			final int y0,
 			final int textureWidth,
 			final int yStep,
-			final int mouseX,
-			final int mouseY,
 			Operation<Void> original) {
 		kiwi$areas.add(new ScreenRectangle(x0, y0, textureWidth, yStep));
-		original.call(instance, graphics, effectText, duration, font, x0, y0, textureWidth, yStep, mouseX, mouseY);
+		original.call(instance, graphics, effectText, duration, font, x0, y0, textureWidth, yStep);
 	}
 
 	@Override

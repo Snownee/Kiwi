@@ -31,7 +31,7 @@ accessible method net/minecraft/world/level/block/IronBarsBlock <init> (Lnet/min
 
 accessible method net/minecraft/advancements/predicates/BlockPredicate matchesComponents (Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/advancements/predicates/DataComponentMatchers;)Z
 
-accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScreen hoveredSlot Lnet/minecraft/world/inventory/Slot;
+accessible method net/minecraft/client/gui/screens/inventory/AbstractContainerScreen getHoveredSlot ()Lnet/minecraft/client/gui/components/inventory/SlotWidget;
 
 accessible method net/minecraft/server/level/ServerPlayer bedInRange (Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction;)Z
 accessible method net/minecraft/world/entity/Display$BlockDisplay getBlockState ()Lnet/minecraft/world/level/block/state/BlockState;
@@ -75,9 +75,13 @@ accessible field net/minecraft/client/gui/screens/inventory/AbstractContainerScr
 accessible field net/minecraft/data/tags/TagsProvider lookupProvider Ljava/util/concurrent/CompletableFuture;
 accessible field net/minecraft/data/tags/TagsProvider builders Ljava/util/Map;
 
+accessible field net/minecraft/world/level/block/FireBlock igniteOdds Lit/unimi/dsi/fastutil/objects/Object2IntMap;
+mutable field net/minecraft/world/level/block/FireBlock igniteOdds Lit/unimi/dsi/fastutil/objects/Object2IntMap;
+accessible field net/minecraft/world/level/block/FireBlock burnOdds Lit/unimi/dsi/fastutil/objects/Object2IntMap;
+mutable field net/minecraft/world/level/block/FireBlock burnOdds Lit/unimi/dsi/fastutil/objects/Object2IntMap;
+
 accessible field net/minecraft/world/item/Item$Properties id Lnet/minecraft/resources/ResourceKey;
 
 accessible field net/minecraft/world/item/crafting/Ingredient values Lnet/minecraft/core/HolderSet;
 
-accessible class net/minecraft/resources/RegistryOps$HolderLookupAdapter
 accessible method net/minecraft/world/item/crafting/SingleItemRecipe result ()Lnet/minecraft/world/item/ItemStackTemplate;

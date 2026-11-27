@@ -15,6 +15,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -60,8 +61,9 @@ public class BuildersButton {
 		builderMode = !builderMode;
 		RandomSource random = RandomSource.create();
 		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(
-				SoundEvents.EXPERIENCE_ORB_PICKUP,
-				(random.nextFloat() - random.nextFloat()) * 0.35F + 0.9F));
+				BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.EXPERIENCE_ORB_PICKUP),
+				(random.nextFloat() - random.nextFloat()) * 0.35F + 0.9F,
+				1.0F));
 		Minecraft.getInstance().gui.chatListener().handleSystemMessage(
 				Component.translatable("kiwi.builder_mode.%s".formatted(builderMode ?
 						"on" :

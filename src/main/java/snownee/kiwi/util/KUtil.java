@@ -32,7 +32,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.HoverEvent;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -224,7 +223,7 @@ public final class KUtil {
 		if (prevAlphaChannel > 0) {
 			alpha *= prevAlphaChannel / 256f;
 		}
-		int alphaChannel = (int) (0xFF * Mth.clamp(alpha, 0, 1));
+		int alphaChannel = (int) (0xFF * Math.clamp(alpha, 0, 1));
 		if (alphaChannel < 5) // fix font renderer bug
 		{
 			return 0;

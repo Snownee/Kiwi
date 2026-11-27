@@ -75,11 +75,13 @@ dependencies {
 //    implementation "me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}"
     compileOnly "me.shedaniel:REIPluginCompatibilities-forge-annotations:12.+"
 
-    implementation "maven.modrinth:jade:${jade_version}+fabric"
+    // Jade has no 26.4 build yet, so it is compile-only until one is published (its 26.3 mixins
+    // cannot be applied to 26.4 and would crash the dev runtime)
+    compileOnly "maven.modrinth:jade:${jade_version}+fabric"
 
 //    compileOnlyApi "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
 //    implementation "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
-    compileOnly "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
+    compileOnly "mezz.jei:jei-${jei_minecraft_version}-fabric:${jei_version}"
 
 //    modCompileOnly "dev.emi:emi-fabric:${emi_version}:api"
 //    modRuntimeOnly "dev.emi:emi-fabric:${emi_version}"

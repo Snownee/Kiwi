@@ -31,7 +31,6 @@ public interface KBlockUtils {
 		map.put("enabled", BlockStateProperties.ENABLED);
 		map.put("extended", BlockStateProperties.EXTENDED);
 		map.put("eye", BlockStateProperties.EYE);
-		map.put("falling", BlockStateProperties.FALLING);
 		map.put("hanging", BlockStateProperties.HANGING);
 		map.put("has_record", BlockStateProperties.HAS_RECORD);
 		map.put("has_book", BlockStateProperties.HAS_BOOK);

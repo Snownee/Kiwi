@@ -20,9 +20,9 @@ import com.mojang.serialization.Dynamic;
 import com.mojang.serialization.JavaOps;
 import com.mojang.serialization.JsonOps;
 
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.resources.Identifier;
-import net.minecraft.resources.RegistryOps;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.world.flag.FeatureFlagSet;
@@ -126,20 +126,20 @@ public class OneTimeLoader {
 	}
 
 	public static class Context {
-		public final RegistryOps.RegistryInfoLookup registryLookup;
+		public final HolderGetter.Provider registryLookup;
 		private @Nullable Map<String, Expression> cachedExpressions;
 		private @Nullable Set<String> disabledNamespaces;
 
-		public Context(RegistryOps.RegistryInfoLookup registryLookup, FeatureFlagSet enabledFeatures) {
+		public Context(HolderGetter.Provider registryLookup, FeatureFlagSet enabledFeatures) {
 			this.registryLookup = registryLookup;
 		}
 
-		public Context(RegistryOps.RegistryInfoLookup registryLookup) {
+		public Context(HolderGetter.Provider registryLookup) {
 			this.registryLookup = registryLookup;
 		}
 
 		public static Context create(HolderLookup.Provider registryProvider, FeatureFlagSet enabledFeatures) {
-			return new Context(new RegistryOps.HolderLookupAdapter(registryProvider), enabledFeatures);
+			return new Context(registryProvider, enabledFeatures);
 		}
 
 		public static Context create(HolderLookup.Provider registryProvider) {

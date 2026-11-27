@@ -30,7 +30,8 @@ public final class ClientProxy {
 
 	@Nullable
 	public static Slot getSlotUnderMouse(AbstractContainerScreen<?> containerScreen) {
-		return containerScreen.hoveredSlot;
+		var slotWidget = containerScreen.getHoveredSlot();
+		return slotWidget == null ? null : slotWidget.slot();
 	}
 
 	public static void afterRegisterSmartKey(SmartKey smartKey) {

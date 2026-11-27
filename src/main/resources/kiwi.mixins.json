@@ -8,13 +8,13 @@
 		"minVersion": "0.5.0"
 	},
 	"mixins": [
+		"WorkAtComposterMixin",
 		"customization.AbstractContainerMenuMixin",
 		"customization.BlockBehaviourMixin",
 		"customization.BlockEntityTypeMixin",
 		"customization.BlockMixin",
 		"customization.BlockPropertiesMixin",
 		"customization.BlockStateMixin",
-		"customization.BuiltInRegistriesMixin",
 		"customization.HalfTransparentBlockMixin",
 		"customization.VegetationBlockMixin",
 		"customization.fabric.PackRepositoryMixin",
