@@ -126,6 +126,7 @@ import snownee.kiwi.config.ConfigHandler;
 import snownee.kiwi.config.KiwiConfig.ConfigType;
 import snownee.kiwi.config.KiwiConfigManager;
 import snownee.kiwi.config.NeoClothConfigIntegration;
+import snownee.kiwi.datagen.KiwiDataGen;
 import snownee.kiwi.loader.ClientInitializer;
 import snownee.kiwi.loader.KiwiMetadataLoader;
 import snownee.kiwi.loader.NeoDevEnvMetadataLoader;
@@ -296,9 +297,10 @@ public class Kiwi {
 		modEventBus.addListener(this::init);
 		modEventBus.addListener(this::postInit);
 		modEventBus.addListener(this::loadComplete);
-//		if (Platform.isModLoaded("fabric_api")) {
-//			modEventBus.addListener(this::gatherData);
-//		}
+		try {
+			modEventBus.register(KiwiDataGen.class);
+		} catch (NoClassDefFoundError ignored) {
+		}
 		//modEventBus.register(KiwiModules.class); // Cannot register without at least one event listener
 		if (Platform.isPhysicalClient()) {
 			RenderLayerEnum.CUTOUT.value = RenderType.cutout();
