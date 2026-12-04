@@ -16,13 +16,20 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 
 public class BlockObject<T extends Block> extends KiwiGO<T> implements ItemLike {
+	private final boolean inheritItem;
 	private @Nullable Function<Block.Properties, T> factory;
 	private @Nullable Supplier<Block> copyFrom;
+	private @Nullable Block copySourceBlock;
 
 	public BlockObject(Function<Block.Properties, T> factory, @Nullable Supplier<Block> copyFrom) {
+		this(factory, copyFrom, true);
+	}
+
+	public BlockObject(Function<Block.Properties, T> factory, @Nullable Supplier<Block> copyFrom, boolean inheritItem) {
 		super(null);
 		this.factory = Objects.requireNonNull(factory);
 		this.copyFrom = copyFrom;
+		this.inheritItem = inheritItem;
 	}
 
 	@Override
@@ -38,7 +45,8 @@ public class BlockObject<T extends Block> extends KiwiGO<T> implements ItemLike 
 			Objects.requireNonNull(factory);
 			BlockBehaviour.Properties properties;
 			if (copyFrom != null) {
-				properties = BlockBehaviour.Properties.ofFullCopy(copyFrom.get());
+				copySourceBlock = Objects.requireNonNull(copyFrom.get());
+				properties = BlockBehaviour.Properties.ofFullCopy(copySourceBlock);
 			} else {
 				properties = BlockBehaviour.Properties.of();
 			}
@@ -49,6 +57,15 @@ public class BlockObject<T extends Block> extends KiwiGO<T> implements ItemLike 
 			copyFrom = null;
 		}
 		return get();
+	}
+
+	boolean inheritItem() {
+		return inheritItem;
+	}
+
+	@Nullable
+	Block copySourceBlock() {
+		return copySourceBlock;
 	}
 
 	@Override
