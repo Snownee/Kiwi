@@ -17,6 +17,7 @@ import com.mojang.serialization.Dynamic;
 import net.fabricmc.api.DedicatedServerModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.fabric.api.entity.FakePlayer;
+import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
@@ -215,6 +216,15 @@ public final class Platform implements DedicatedServerModInitializer {
 			RecipeManager recipeManager,
 			RecipeType<T> recipeType) {
 		return recipeManager.getAllOfType(recipeType);
+	}
+
+	/**
+	 * Registers a callback that runs after the game binds the default data components of items.
+	 * On Fabric this is {@link DefaultItemComponentEvents#MODIFY}. Implementations on other loaders can map it to
+	 * their equivalent event (e.g. NeoForge's {@code DefaultDataComponentsBoundEvent}).
+	 */
+	public static void onDefaultItemComponentsBound(Runnable action) {
+		DefaultItemComponentEvents.MODIFY.register(_ -> action.run());
 	}
 
 	@Override

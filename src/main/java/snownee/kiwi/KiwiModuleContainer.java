@@ -29,6 +29,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import snownee.kiwi.block.IKiwiBlock;
+import snownee.kiwi.item.BlockItemCopies;
 import snownee.kiwi.item.ItemCategoryFiller;
 import snownee.kiwi.item.ModBlockItem;
 import snownee.kiwi.loader.event.InitEvent;
@@ -54,6 +55,7 @@ public final class KiwiModuleContainer {
 	public @Nullable GroupSetting groupSetting;
 	final RegistryEntryStore registries = new RegistryEntryStore();
 	@Nullable Map<Block, Item.Properties> blockItemBuilders = Maps.newHashMap();
+	@Nullable Map<Block, Block> blockItemCopySources = Maps.newHashMap();
 	@Nullable Set<Object> noCategories = Sets.newHashSet();
 	@Nullable Set<Block> noItems = Sets.newHashSet();
 
@@ -78,6 +80,7 @@ public final class KiwiModuleContainer {
 		Objects.requireNonNull(noItems);
 		Objects.requireNonNull(noCategories);
 		Objects.requireNonNull(blockItemBuilders);
+		Objects.requireNonNull(blockItemCopySources);
 
 		final boolean useOwnGroup;
 		if (groupSetting == null) {
@@ -153,6 +156,12 @@ public final class KiwiModuleContainer {
 						if (field.getAnnotation(KiwiModule.NoItem.class) != null) {
 							noItems.add(block);
 						}
+						if (go instanceof BlockObject<?> blockObject && blockObject.inheritItem()) {
+							Block copySource = blockObject.copySourceBlock();
+							if (copySource != null && copySource != block) {
+								blockItemCopySources.put(block, copySource);
+							}
+						}
 						checkNoGroup(field, o);
 						if (tmpBuilder != null) {
 							blockItemBuilders.put(block, tmpBuilder);
@@ -208,13 +217,19 @@ public final class KiwiModuleContainer {
 			Objects.requireNonNull(noItems);
 			Objects.requireNonNull(noCategories);
 			Objects.requireNonNull(blockItemBuilders);
+			Objects.requireNonNull(blockItemCopySources);
 			registries.get(Registries.BLOCK).forEach(e -> {
 				if (noItems.contains(e.get())) {
 					return;
 				}
 				Item.Properties builder = blockItemBuilders.get(e.get());
+				Block copySource = null;
 				if (builder == null) {
 					builder = new Item.Properties();
+					copySource = blockItemCopySources.get(e.get());
+					if (copySource != null) {
+						BlockItemCopies.copyCraftingRemainder(builder, e.get(), copySource);
+					}
 				}
 				if (builder.id == null) {
 					builder.setId(ResourceKey.create(Registries.ITEM, e.key()));
@@ -225,6 +240,10 @@ public final class KiwiModuleContainer {
 					item = kiwiBlock.createItem(builder);
 				} else {
 					item = new ModBlockItem(e.get(), builder);
+				}
+				BlockItemCopies.remember(e.get(), item);
+				if (copySource != null) {
+					BlockItemCopies.trackComponentCopy(item, copySource);
 				}
 				if (noCategories.contains(e.get())) {
 					noCategories.add(item);
@@ -268,6 +287,7 @@ public final class KiwiModuleContainer {
 		});
 		if (Registries.ITEM == registryKey) {
 			blockItemBuilders = null;
+			blockItemCopySources = null;
 			noCategories = null;
 			noItems = null;
 		}

@@ -113,6 +113,7 @@ import snownee.kiwi.config.ConfigHandler;
 import snownee.kiwi.config.KiwiConfig.ConfigType;
 import snownee.kiwi.config.KiwiConfigManager;
 import snownee.kiwi.customization.CustomizationHooks;
+import snownee.kiwi.item.BlockItemCopies;
 import snownee.kiwi.loader.KiwiMetadataLoader;
 import snownee.kiwi.loader.Platform;
 import snownee.kiwi.loader.event.InitEvent;
@@ -398,6 +399,7 @@ public class Kiwi {
 		ServerLifecycleEvents.SERVER_STARTING.register(Kiwi::serverInit);
 		ServerLifecycleEvents.SERVER_STOPPED.register(_ -> currentServer = null);
 		AttackEntityCallback.EVENT.register(KUtil::onAttackEntity);
+		Platform.onDefaultItemComponentsBound(BlockItemCopies::applyPendingCopies);
 		preInit();
 	}
 

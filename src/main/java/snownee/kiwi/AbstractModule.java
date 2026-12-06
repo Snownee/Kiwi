@@ -65,10 +65,33 @@ public abstract class AbstractModule {
 		return block(factory, null);
 	}
 
+	/**
+	 * Registers a block and automatically creates its block item. When {@code copyFrom} is not null, the generated
+	 * item inherits the crafting remainder and data components of {@code copyFrom}'s item. Use
+	 * {@link #legacyBlock(Function, Supplier)} to opt out of that behavior.
+	 */
 	protected static <T extends Block> BlockObject<T> block(
 			Function<BlockBehaviour.Properties, T> factory,
 			@Nullable Supplier<Block> copyFrom) {
 		return new BlockObject<>(factory, copyFrom);
+	}
+
+	/**
+	 * Registers a block and its block item the legacy way: the item does not inherit the crafting remainder or
+	 * data components from {@code copyFrom}'s item.
+	 */
+	protected static <T extends Block> BlockObject<T> legacyBlock(Function<BlockBehaviour.Properties, T> factory) {
+		return legacyBlock(factory, null);
+	}
+
+	/**
+	 * Registers a block and its block item the legacy way: the item does not inherit the crafting remainder or
+	 * data components from {@code copyFrom}'s item.
+	 */
+	protected static <T extends Block> BlockObject<T> legacyBlock(
+			Function<BlockBehaviour.Properties, T> factory,
+			@Nullable Supplier<Block> copyFrom) {
+		return new BlockObject<>(factory, copyFrom, false);
 	}
 
 	protected static <T> KiwiGO<T> ref(ResourceKey<? extends Registry<?>> registryKey) {
