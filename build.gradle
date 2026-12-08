@@ -75,9 +75,7 @@ dependencies {
 //    implementation "me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}"
     compileOnly "me.shedaniel:REIPluginCompatibilities-forge-annotations:12.+"
 
-    // Jade has no 26.4 build yet, so it is compile-only until one is published (its 26.3 mixins
-    // cannot be applied to 26.4 and would crash the dev runtime)
-    compileOnly "maven.modrinth:jade:${jade_version}+fabric"
+    implementation "maven.modrinth:jade:${jade_version}+fabric"
 
 //    compileOnlyApi "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
 //    implementation "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
@@ -183,15 +181,15 @@ publishMods {
     displayName = "[Fabric ${supported_version}] ${mod_version}"
     version = realVersion
 
-    curseforge {
-        projectId = "549404"
-        client = true
-        server = true
-        accessToken = providers.environmentVariable("CURSE_TOKEN")
-        minecraftVersions.add(minecraft_version)
-        requires("fabric-api")
-        optional("cloth-config")
-    }
+//    curseforge {
+//        projectId = "549404"
+//        client = true
+//        server = true
+//        accessToken = providers.environmentVariable("CURSE_TOKEN")
+//        minecraftVersions.add(minecraft_version)
+//        requires("fabric-api")
+//        optional("cloth-config")
+//    }
     modrinth {
         projectId = "ufdDoWPd"
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
