@@ -40,7 +40,7 @@ public class StonecutterRecipeMaker {
 		Ingredient input = switch (type) {
 			case "default" -> family.exchangeIngredient();
 			case "xei" -> family.exchangeIngredientInViewer();
-			default -> throw new IllegalArgumentException();
+			default -> throw new IllegalArgumentException("Unknown stonecutter recipe type: " + type);
 		};
 		if (input.isEmpty()) {
 			return List.of();

@@ -45,11 +45,10 @@ public class JEICompat implements IModPlugin {
 			List<RecipeHolder<StonecutterRecipe>> recipes = Lists.newArrayList();
 			for (KHolder<BlockFamily> holder : BlockFamilies.all()) {
 				BlockFamily family = holder.value();
-				if (family.stonecutterFrom().isPresent()) {
-					recipes.addAll(StonecutterRecipeMaker.makeRecipes("to", holder));
-				}
-				if (family.stonecutterExchange()) {
-					recipes.addAll(StonecutterRecipeMaker.makeRecipes("exchange_in_viewer", holder));
+				if (family.stonecutterExchange() || family.stonecutterFrom().isPresent()) {
+					// "xei" is the variant that exposes the exchange inputs only meant for recipe viewers
+					String type = family.exchangeInputsInViewer().isPresent() ? "xei" : "default";
+					recipes.addAll(StonecutterRecipeMaker.makeRecipes(type, holder));
 				}
 				if (family.switchAttrs().enabled() && family.ingredient() != null) {
 					registration.addRecipes(KSWITCH, List.of(new KSwitchGroupRecipe(holder)));
