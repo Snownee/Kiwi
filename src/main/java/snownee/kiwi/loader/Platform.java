@@ -3,9 +3,7 @@ package snownee.kiwi.loader;
 import java.nio.file.Path;
 import java.text.MessageFormat;
 import java.util.Collection;
-import java.util.List;
 import java.util.Optional;
-import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -18,6 +16,8 @@ import net.fabricmc.api.DedicatedServerModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
+import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
+import net.fabricmc.fabric.api.registry.VillagerInteractionRegistries;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
@@ -38,10 +38,8 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.BucketItem;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeInput;
@@ -49,8 +47,6 @@ import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.material.Fluid;
 import snownee.kiwi.Kiwi;
 import snownee.kiwi.util.resource.OneTimeLoader;
@@ -165,27 +161,18 @@ public final class Platform implements DedicatedServerModInitializer {
 		return Type.Fabric;
 	}
 
-	private static final List<Item> VILLAGER_COMPOSTABLES = new CopyOnWriteArrayList<>(List.of(Items.WHEAT_SEEDS, Items.BEETROOT_SEEDS));
-
 	public static void setFireInfo(Block blockIn, int spread, int burn) {
-		FireBlock fire = (FireBlock) Blocks.FIRE;
-		fire.igniteOdds.put(blockIn, spread);
-		fire.burnOdds.put(blockIn, burn);
-	}
-
-	public static void registerVillagerCompostable(ItemLike item) {
-		Item itemValue = item.asItem();
-		if (!VILLAGER_COMPOSTABLES.contains(itemValue)) {
-			VILLAGER_COMPOSTABLES.add(itemValue);
-		}
+		// FlammableBlockRegistry takes (igniteOdds, burnOdds); the caller's names are (spread, burn).
+		FlammableBlockRegistry.getDefaultInstance().add(blockIn, spread, burn);
 	}
 
 	/**
-	 * Items a villager is willing to put into a composter. Since 26.4 Fabric API no longer ships
-	 * VillagerInteractionRegistries, so Kiwi keeps the list and a mixin feeds it to {@code WorkAtComposter}.
+	 * Registers an item that farmer villagers are willing to put into a composter. Delegates to Fabric API,
+	 * which mutates {@code WorkAtComposter}'s compostable list, so registrations made by other mods through
+	 * the same API are honored as well. Implementations on other loaders can map it to their own hook.
 	 */
-	public static List<Item> getVillagerCompostables() {
-		return VILLAGER_COMPOSTABLES;
+	public static void registerVillagerCompostable(ItemLike item) {
+		VillagerInteractionRegistries.registerCompostable(item);
 	}
 
 	@SuppressWarnings("UnstableApiUsage")

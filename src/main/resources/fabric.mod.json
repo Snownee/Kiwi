@@ -43,7 +43,7 @@
 	],
 	"accessWidener": "kiwi.classtweaker",
 	"depends": {
-		"fabric-api": "*",
+		"fabric-api": ">=0.169.1",
 		"minecraft": ">=26.4-",
 		"java": ">=25"
 	},
