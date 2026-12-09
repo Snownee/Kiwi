@@ -16,6 +16,7 @@
 		"customization.BlockPropertiesMixin",
 		"customization.BlockStateMixin",
 		"customization.HalfTransparentBlockMixin",
+		"customization.PackMixin",
 		"customization.VegetationBlockMixin",
 		"customization.fabric.PackRepositoryMixin",
 		"customization.family.RecipeManagerMixin",
