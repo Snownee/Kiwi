@@ -162,7 +162,8 @@ public final class Platform implements DedicatedServerModInitializer {
 	}
 
 	public static void setFireInfo(Block blockIn, int spread, int burn) {
-		FlammableBlockRegistry.getDefaultInstance().add(blockIn, burn, spread);
+		// FlammableBlockRegistry takes (igniteOdds, burnOdds); the call site's names are (spread, burn).
+		FlammableBlockRegistry.getDefaultInstance().add(blockIn, spread, burn);
 	}
 
 	public static void registerVillagerCompostable(ItemLike item) {
