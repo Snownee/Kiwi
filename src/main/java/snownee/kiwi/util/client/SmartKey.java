@@ -12,6 +12,7 @@ import net.minecraft.util.Util;
 public class SmartKey extends KeyMapping {
 	private static final boolean ON_OSX = Util.getPlatform() == Util.OS.OSX;
 	//	private static final Logger LOGGER = LogUtils.getLogger();
+	private static final int SDL_KEYBOARD_KEY_COUNT = 512; // SDL_SCANCODE_COUNT
 	private static final long SHORT_PRESS_MAX_MS = 200;
 	private static final long DOUBLE_PRESS_INTERVAL_MS = 200;
 	private static final long LONG_PRESS_MIN_MS = 400;
@@ -31,6 +32,20 @@ public class SmartKey extends KeyMapping {
 		this.onDoublePress = builder.onDoublePress;
 		this.hasDoublePress = builder.hasDoublePress;
 		this.longPressMinMs = builder.longPressMinMs;
+	}
+
+	/**
+	 * 26.3 reads key states from SDL's scancode array, so a persisted binding such as {@code key.keyboard.-1} (written
+	 * by older versions) would crash {@code KeyMapping.setAll} with an IndexOutOfBoundsException. Sanitize anything that
+	 * is not a valid keyboard scancode into an unbound key.
+	 */
+	@Override
+	public void setKey(InputConstants.Key key) {
+		super.setKey(isValidKey(key) ? key : InputConstants.UNKNOWN);
+	}
+
+	private static boolean isValidKey(InputConstants.Key key) {
+		return key.getType() != InputConstants.Type.KEYBOARD || key.getValue() >= 0 && key.getValue() < SDL_KEYBOARD_KEY_COUNT;
 	}
 
 	public void tick() {
@@ -125,7 +140,10 @@ public class SmartKey extends KeyMapping {
 		private final String name;
 		private final KeyMapping.Category category;
 		private InputConstants.Type type = InputConstants.Type.KEYBOARD;
-		private int keyCode = -1; // unbound
+		// 26.3 uses SDL scancodes, so the unbound sentinel is InputConstants.UNKNOWN (0) instead of GLFW's -1.
+		// A negative value here would make KeyMapping.setAll crash with an IndexOutOfBoundsException in
+		// InputConstants.isKeyDown when the mouse is grabbed.
+		private int keyCode = InputConstants.UNKNOWN.getValue();
 		private @Nullable BooleanSupplier onShortPress;
 		private @Nullable BooleanSupplier onLongPress;
 		private @Nullable BooleanSupplier onDoublePress;
