@@ -181,15 +181,15 @@ publishMods {
     displayName = "[Fabric ${supported_version}] ${mod_version}"
     version = realVersion
 
-//    curseforge {
-//        projectId = "549404"
-//        client = true
-//        server = true
-//        accessToken = providers.environmentVariable("CURSE_TOKEN")
-//        minecraftVersions.add(minecraft_version)
-//        requires("fabric-api")
-//        optional("cloth-config")
-//    }
+    curseforge {
+        projectId = "549404"
+        client = true
+        server = true
+        accessToken = providers.environmentVariable("CURSE_TOKEN")
+        minecraftVersions.add(minecraft_version)
+        requires("fabric-api")
+        optional("cloth-config")
+    }
     modrinth {
         projectId = "ufdDoWPd"
         accessToken = providers.environmentVariable("MODRINTH_TOKEN")
