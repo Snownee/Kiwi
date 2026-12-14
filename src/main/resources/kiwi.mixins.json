@@ -40,6 +40,7 @@
 		"client.CreativeModeInventoryScreenMixin",
 		"client.EntityRenderDispatcherAccess",
 		"client.EntityRendererMixin",
+		"client.GuiRendererMixin",
 		"client.KeyboardHandlerMixin",
 		"client.LavaFogEnvironmentMixin",
 		"client.LoadingOverlayMixin",
