@@ -13,6 +13,7 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
+import snownee.kiwi.util.client.FadedItems;
 
 public class ItemButton extends Button {
 	private final ItemStack itemStack;
@@ -84,7 +85,7 @@ public class ItemButton extends Button {
 		graphics.fill(x + width - 1, y, x + width, y + height, lineColor);
 		graphics.fill(x + 1, y, x + width - 1, y + 1, lineColor);
 		graphics.fill(x + 1, y + height - 1, x + width - 1, y + height, lineColor);
-		graphics.item(itemStack, x + 2, y + 2);
+		FadedItems.renderItem(graphics, itemStack, x + 2, y + 2, alpha);
 	}
 
 	@Override
