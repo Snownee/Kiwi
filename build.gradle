@@ -296,3 +296,7 @@ publishMods {
 }
 
 tasks.build.dependsOn shadowJar
+
+tasks.named('publishModrinth') {
+    mustRunAfter(tasks.matching { it.name == 'publishCurseforge' })
+}
